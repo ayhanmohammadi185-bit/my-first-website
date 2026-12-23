@@ -2,1351 +2,725 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080713">
-  <meta name="description" content="وب‌سایت شخصی ایهان | توسعه‌دهنده وب، علاقه‌مند به طراحی و برنامه‌نویسی">
-  <title>ایهان | توسعه‌دهنده وب</title>
-
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap');
-
-    :root {
-      --bg: #080713;
-      --glass: rgba(255,255,255,.055);
-      --glass-hover: rgba(255,255,255,.09);
-      --purple: #a78bfa;
-      --violet: #8b5cf6;
-      --pink: #e879f9;
-      --blue: #60a5fa;
-      --white: #f7f4ff;
-      --muted: #aaa5bd;
-      --border: rgba(255,255,255,.12);
-      --radius: 24px;
-      --shadow: 0 20px 70px rgba(0,0,0,.25);
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 100px;
-    }
-
-    body {
-      font-family: 'Vazirmatn', sans-serif;
-      color: var(--white);
-      background:
-        radial-gradient(ellipse at 50% -10%, #281548 0%, transparent 48%),
-        radial-gradient(ellipse at 0% 50%, #17102e 0%, transparent 38%),
-        radial-gradient(ellipse at 100% 80%, #17102e 0%, transparent 35%),
-        var(--bg);
-      background-attachment: fixed;
-      overflow-x: hidden;
-      line-height: 1.9;
-    }
-
-    a {
-      text-decoration: none;
-      color: inherit;
-    }
-
-    button {
-      font: inherit;
-    }
-
-    ::selection {
-      background: var(--violet);
-      color: white;
-    }
-
-    /* Background stars */
-
-    #stars {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 0;
-      opacity: .8;
-    }
-
-    .ambient {
-      position: fixed;
-      width: 380px;
-      height: 380px;
-      border-radius: 50%;
-      filter: blur(130px);
-      pointer-events: none;
-      z-index: 0;
-      opacity: .16;
-    }
-
-    .ambient.one {
-      background: #9333ea;
-      top: -150px;
-      right: -120px;
-    }
-
-    .ambient.two {
-      background: #db2777;
-      bottom: -180px;
-      left: -120px;
-    }
-
-    .ambient.three {
-      background: #2563eb;
-      top: 45%;
-      left: 40%;
-      opacity: .08;
-    }
-
-    .site {
-      position: relative;
-      z-index: 1;
-    }
-
-    .container {
-      width: min(1120px, 90%);
-      margin: auto;
-    }
-
-    /* Navigation */
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(8,7,19,.68);
-      backdrop-filter: blur(25px);
-      -webkit-backdrop-filter: blur(25px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    nav {
-      min-height: 78px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    .logo {
-      font-size: 27px;
-      font-weight: 900;
-      letter-spacing: -1px;
-      color: var(--purple);
-      text-shadow: 0 0 25px rgba(167,139,250,.4);
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 30px;
-      list-style: none;
-    }
-
-    .nav-links a {
-      color: var(--muted);
-      font-size: 14px;
-      transition: .3s;
-    }
-
-    .nav-links a:hover,
-    .nav-links a.active {
-      color: var(--pink);
-    }
-
-    .nav-contact {
-      padding: 9px 18px;
-      border: 1px solid rgba(167,139,250,.35);
-      border-radius: 12px;
-      color: var(--purple) !important;
-    }
-
-    .menu-toggle {
-      display: none;
-      background: var(--glass);
-      border: 1px solid var(--border);
-      color: white;
-      width: 43px;
-      height: 43px;
-      border-radius: 12px;
-      font-size: 22px;
-      cursor: pointer;
-    }
-
-    /* General */
-
-    section {
-      padding: 105px 0;
-    }
-
-    .section-heading {
-      text-align: center;
-      margin-bottom: 48px;
-    }
-
-    .eyebrow {
-      display: inline-block;
-      color: var(--pink);
-      font-size: 12px;
-      letter-spacing: 2px;
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
-
-    .section-title {
-      font-size: clamp(29px, 4vw, 42px);
-      font-weight: 900;
-      line-height: 1.5;
-    }
-
-    .gradient {
-      background: linear-gradient(100deg, #a78bfa, #e879f9, #60a5fa);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    .section-description {
-      color: var(--muted);
-      margin-top: 10px;
-      font-size: 14px;
-    }
-
-    .glass {
-      background: linear-gradient(
-        135deg,
-        rgba(255,255,255,.085),
-        rgba(255,255,255,.025)
-      );
-      border: 1px solid var(--border);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      box-shadow: var(--shadow), inset 0 1px 0 rgba(255,255,255,.07);
-    }
-
-    /* Hero */
-
-    .hero {
-      min-height: 700px;
-      display: grid;
-      grid-template-columns: 1.15fr .85fr;
-      align-items: center;
-      gap: 55px;
-      padding-top: 90px;
-    }
-
-    .hero-content {
-      animation: fadeUp 1s ease both;
-    }
-
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 8px 17px;
-      border-radius: 30px;
-      color: #d8b4fe;
-      background: rgba(139,92,246,.11);
-      border: 1px solid rgba(167,139,250,.25);
-      font-size: 13px;
-      margin-bottom: 25px;
-    }
-
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      background: #4ade80;
-      border-radius: 50%;
-      box-shadow: 0 0 12px #4ade80;
-    }
-
-    .hero h1 {
-      font-size: clamp(46px, 6vw, 76px);
-      font-weight: 900;
-      line-height: 1.35;
-      letter-spacing: -2px;
-    }
-
-    .hero-role {
-      font-size: 22px;
-      color: #d8b4fe;
-      margin-top: 15px;
-      font-weight: 600;
-    }
-
-    .hero-text {
-      max-width: 550px;
-      color: var(--muted);
-      margin: 20px 0 30px;
-      font-size: 15px;
-    }
-
-    .buttons {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
-
-    .btn {
-      display: inline-flex;
-      justify-content: center;
-      align-items: center;
-      gap: 9px;
-      padding: 12px 24px;
-      border-radius: 13px;
-      font-size: 14px;
-      font-weight: 700;
-      transition: .35s;
-      cursor: pointer;
-    }
-
-    .btn-primary {
-      background: linear-gradient(110deg, #7c3aed, #c026d3);
-      color: white;
-      box-shadow: 0 8px 30px rgba(139,92,246,.3);
-    }
-
-    .btn-secondary {
-      background: rgba(255,255,255,.04);
-      border: 1px solid var(--border);
-    }
-
-    .btn:hover {
-      transform: translateY(-4px);
-      filter: brightness(1.17);
-    }
-
-    .hero-stats {
-      display: flex;
-      gap: 30px;
-      margin-top: 42px;
-      flex-wrap: wrap;
-    }
-
-    .stat strong {
-      display: block;
-      color: var(--purple);
-      font-size: 23px;
-    }
-
-    .stat span {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    /* Avatar */
-
-    .hero-visual {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      animation: fadeUp 1.2s ease both;
-    }
-
-    .orbit {
-      width: min(350px, 75vw);
-      aspect-ratio: 1;
-      border-radius: 50%;
-      position: relative;
-      display: grid;
-      place-items: center;
-      background:
-        radial-gradient(circle at center, rgba(139,92,246,.22), transparent 68%);
-    }
-
-    .orbit::before,
-    .orbit::after {
-      content: "";
-      position: absolute;
-      border: 1px solid rgba(196,181,253,.28);
-      border-radius: 50%;
-      inset: 5px;
-      animation: rotate 25s linear infinite;
-    }
-
-    .orbit::after {
-      inset: 30px;
-      border-style: dashed;
-      border-color: rgba(232,121,249,.4);
-      animation-direction: reverse;
-      animation-duration: 35s;
-    }
-
-    .avatar {
-      width: 72%;
-      aspect-ratio: 1;
-      display: grid;
-      place-items: center;
-      border-radius: 50%;
-      background: linear-gradient(145deg, #3c2569, #120e24);
-      border: 2px solid rgba(196,181,253,.5);
-      box-shadow:
-        0 0 70px rgba(139,92,246,.35),
-        inset 0 0 45px rgba(255,255,255,.08);
-      animation: float 5s ease-in-out infinite;
-    }
-
-    .avatar span {
-      font-size: clamp(85px, 12vw, 145px);
-      filter: drop-shadow(0 0 25px rgba(196,181,253,.5));
-    }
-
-    .floating-code {
-      position: absolute;
-      bottom: 30px;
-      right: -15px;
-      padding: 12px 17px;
-      border-radius: 13px;
-      background: rgba(20,14,39,.88);
-      border: 1px solid var(--border);
-      color: #c4b5fd;
-      direction: ltr;
-      font-size: 12px;
-      box-shadow: var(--shadow);
-      animation: float 4s ease-in-out infinite reverse;
-    }
-
-    .floating-star {
-      position: absolute;
-      top: 45px;
-      left: 0;
-      font-size: 27px;
-      color: #e9d5ff;
-      animation: pulse 2.5s ease-in-out infinite;
-    }
-
-    /* About */
-
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 25px;
-    }
-
-    .about-main {
-      padding: 35px;
-      border-radius: var(--radius);
-    }
-
-    .about-main h3 {
-      font-size: 23px;
-      margin-bottom: 17px;
-    }
-
-    .about-main p {
-      color: var(--muted);
-      font-size: 14px;
-      margin-bottom: 14px;
-    }
-
-    .about-main strong {
-      color: var(--purple);
-    }
-
-    .about-side {
-      display: grid;
-      gap: 15px;
-    }
-
-    .info-box {
-      padding: 20px;
-      border-radius: 18px;
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .info-icon {
-      width: 48px;
-      height: 48px;
-      display: grid;
-      place-items: center;
-      border-radius: 14px;
-      background: rgba(167,139,250,.12);
-      font-size: 22px;
-    }
-
-    .info-box h4 {
-      font-size: 14px;
-    }
-
-    .info-box p {
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    /* Skills */
-
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 19px;
-    }
-
-    .skill-card {
-      padding: 27px;
-      border-radius: 21px;
-      transition: .35s;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .skill-card::before {
-      content: "";
-      position: absolute;
-      width: 100px;
-      height: 100px;
-      border-radius: 50%;
-      background: var(--purple);
-      filter: blur(75px);
-      opacity: .13;
-      top: -30px;
-      left: -30px;
-    }
-
-    .skill-card:hover {
-      transform: translateY(-8px);
-      background: var(--glass-hover);
-      border-color: rgba(167,139,250,.5);
-      box-shadow: 0 20px 45px rgba(139,92,246,.12);
-    }
-
-    .skill-icon {
-      font-size: 35px;
-      margin-bottom: 15px;
-    }
-
-    .skill-card h3 {
-      font-size: 17px;
-      margin-bottom: 7px;
-    }
-
-    .skill-card p {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .skill-status {
-      display: inline-block;
-      margin-top: 16px;
-      padding: 4px 11px;
-      background: rgba(167,139,250,.1);
-      border-radius: 30px;
-      font-size: 10px;
-      color: #c4b5fd;
-    }
-
-    /* Projects */
-
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 23px;
-    }
-
-    .project-card {
-      border-radius: 22px;
-      overflow: hidden;
-      transition: .4s;
-    }
-
-    .project-card:hover {
-      transform: translateY(-9px);
-      border-color: rgba(232,121,249,.5);
-      box-shadow: 0 20px 55px rgba(139,92,246,.15);
-    }
-
-    .project-preview {
-      height: 200px;
-      display: grid;
-      place-items: center;
-      font-size: 65px;
-      position: relative;
-      background:
-        radial-gradient(circle at 50% 40%, #54357e, transparent 70%),
-        linear-gradient(140deg, #26183f, #100c20);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .project-preview::after {
-      content: "✦";
-      position: absolute;
-      top: 25px;
-      left: 30px;
-      color: var(--pink);
-      font-size: 20px;
-    }
-
-    .project-info {
-      padding: 24px;
-    }
-
-    .project-number {
-      color: var(--pink);
-      font-size: 11px;
-      letter-spacing: 2px;
-    }
-
-    .project-info h3 {
-      font-size: 19px;
-      margin: 8px 0;
-    }
-
-    .project-info p {
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .project-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 17px;
-    }
-
-    .project-tags span {
-      padding: 4px 10px;
-      background: rgba(167,139,250,.1);
-      color: #c4b5fd;
-      border-radius: 7px;
-      font-size: 10px;
-    }
-
-    /* Journey */
-
-    .journey {
-      max-width: 720px;
-      margin: auto;
-      display: grid;
-      gap: 18px;
-    }
-
-    .journey-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 20px;
-      padding: 23px;
-      border-radius: 19px;
-    }
-
-    .journey-icon {
-      flex-shrink: 0;
-      width: 44px;
-      height: 44px;
-      display: grid;
-      place-items: center;
-      background: rgba(167,139,250,.12);
-      border-radius: 13px;
-      font-size: 20px;
-    }
-
-    .journey-item h3 {
-      font-size: 15px;
-    }
-
-    .journey-item p {
-      color: var(--muted);
-      font-size: 12px;
-      margin-top: 5px;
-    }
-
-    /* Contact */
-
-    .contact-card {
-      padding: 55px 25px;
-      border-radius: 28px;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .contact-card::before {
-      content: "";
-      position: absolute;
-      width: 300px;
-      height: 300px;
-      background: #9333ea;
-      filter: blur(130px);
-      opacity: .2;
-      top: -170px;
-      right: 30%;
-    }
-
-    .contact-card h2 {
-      font-size: clamp(28px, 4vw, 42px);
-      position: relative;
-    }
-
-    .contact-card p {
-      color: var(--muted);
-      margin: 13px 0 28px;
-      font-size: 14px;
-      position: relative;
-    }
-
-    .contact-card .btn {
-      position: relative;
-    }
-
-    .social-links {
-      display: flex;
-      justify-content: center;
-      gap: 14px;
-      margin-top: 28px;
-      flex-wrap: wrap;
-    }
-
-    .social-links a {
-      padding: 9px 16px;
-      background: rgba(255,255,255,.05);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      color: #c4b5fd;
-      font-size: 12px;
-      transition: .3s;
-    }
-
-    .social-links a:hover {
-      background: rgba(167,139,250,.15);
-      transform: translateY(-3px);
-    }
-
-    /* Footer */
-
-    footer {
-      text-align: center;
-      padding: 30px 15px;
-      background: rgba(255,255,255,.025);
-      border-top: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    footer .footer-logo {
-      font-size: 22px;
-      font-weight: 900;
-      color: var(--purple);
-      margin-bottom: 8px;
-    }
-
-    /* Reveal animations */
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(28px);
-      transition: opacity .8s ease, transform .8s ease;
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    @keyframes float {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-14px); }
-    }
-
-    @keyframes rotate {
-      to { transform: rotate(360deg); }
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: .5; transform: scale(.9); }
-      50% { opacity: 1; transform: scale(1.2); }
-    }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(25px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Responsive */
-
-    @media(max-width: 850px) {
-      .hero {
-        grid-template-columns: 1fr;
-        text-align: center;
-        gap: 45px;
-        padding-top: 65px;
-      }
-
-      .hero-visual {
-        grid-row: 1;
-      }
-
-      .hero-text {
-        margin-right: auto;
-        margin-left: auto;
-      }
-
-      .buttons,
-      .hero-stats {
-        justify-content: center;
-      }
-
-      .about-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .skills-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media(max-width: 650px) {
-      nav {
-        min-height: 68px;
-      }
-
-      .menu-toggle {
-        display: block;
-      }
-
-      .nav-links {
-        display: none;
-        position: absolute;
-        top: 68px;
-        right: 5%;
-        left: 5%;
-        padding: 20px;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 16px;
-        border: 1px solid var(--border);
-        border-radius: 18px;
-        background: rgba(15,10,32,.96);
-        backdrop-filter: blur(25px);
-        box-shadow: var(--shadow);
-      }
-
-      .nav-links.open {
-        display: flex;
-      }
-
-      .nav-links a {
-        display: block;
-        padding: 5px;
-      }
-
-      section {
-        padding: 75px 0;
-      }
-
-      .hero {
-        min-height: auto;
-      }
-
-      .hero h1 {
-        font-size: 48px;
-      }
-
-      .orbit {
-        width: 260px;
-      }
-
-      .floating-code {
-        right: -10px;
-        font-size: 10px;
-      }
-
-      .skills-grid,
-      .projects-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .section-heading {
-        margin-bottom: 32px;
-      }
-
-      .about-main {
-        padding: 25px;
-      }
-
-      .contact-card {
-        padding: 40px 18px;
-      }
-    }
-
-    @media(prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
-        scroll-behavior: auto !important;
-        transition-duration: .01ms !important;
-      }
-
-      .reveal {
-        opacity: 1;
-        transform: none;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090613">
+<meta name="description" content="وب‌سایت شخصی ایهان، توسعه‌دهنده وب و علاقه‌مند به دنیای برنامه‌نویسی">
+<title>ایهان | توسعه‌دهنده وب</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #090613;
+  --purple: #a855f7;
+  --pink: #e879f9;
+  --text: #f5efff;
+  --muted: #aaa0bb;
+  --glass: rgba(255,255,255,.055);
+  --border: rgba(192,132,252,.17);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Vazirmatn', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  line-height: 1.8;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+#stars {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+  pointer-events: none;
+}
+
+.background-glow {
+  position: fixed;
+  width: 450px;
+  height: 450px;
+  border-radius: 50%;
+  filter: blur(130px);
+  opacity: .16;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.glow-one {
+  background: #9333ea;
+  top: -150px;
+  right: -120px;
+}
+
+.glow-two {
+  background: #db2777;
+  bottom: -180px;
+  left: -100px;
+}
+
+.container {
+  width: min(1100px, 90%);
+  margin: auto;
+}
+
+nav {
+  position: fixed;
+  top: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1100px, 92%);
+  z-index: 100;
+  padding: 12px 22px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: rgba(12,8,24,.78);
+  backdrop-filter: blur(20px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: 900;
+  color: #d8b4fe;
+}
+
+.nav-links {
+  display: flex;
+  gap: 25px;
+  list-style: none;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.nav-links a:hover {
+  color: var(--pink);
+}
+
+.menu-btn {
+  display: none;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 140px 0 90px;
+}
+
+.avatar {
+  width: 145px;
+  height: 145px;
+  border-radius: 50%;
+  margin: 0 auto 25px;
+  display: grid;
+  place-items: center;
+  font-size: 75px;
+  background: linear-gradient(135deg,#9333ea,#ec4899);
+  box-shadow: 0 0 55px #a855f766;
+  animation: float 4s ease-in-out infinite;
+  border: 4px solid #ffffff20;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-13px); }
+}
+
+.tag {
+  display: inline-block;
+  color: #d8b4fe;
+  background: #a855f71c;
+  border: 1px solid #a855f744;
+  padding: 7px 17px;
+  border-radius: 30px;
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+.hero h1 {
+  font-size: clamp(40px,7vw,72px);
+  font-weight: 900;
+  line-height: 1.4;
+}
+
+.gradient {
+  background: linear-gradient(90deg,#c084fc,#f0abfc,#a78bfa);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.hero p {
+  max-width: 650px;
+  margin: 18px auto 28px;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 13px;
+}
+
+.btn {
+  padding: 12px 25px;
+  border-radius: 13px;
+  font-size: 14px;
+  font-weight: 700;
+  transition: .3s;
+  display: inline-block;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg,#9333ea,#c026d3);
+  box-shadow: 0 5px 25px #9333ea55;
+}
+
+.btn-outline {
+  border: 1px solid #c084fc66;
+  background: var(--glass);
+}
+
+.btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px #a855f744;
+}
+
+section {
+  padding: 85px 0;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 33px;
+  font-weight: 900;
+  margin-bottom: 12px;
+}
+
+.section-desc {
+  text-align: center;
+  color: var(--muted);
+  margin-bottom: 45px;
+  font-size: 14px;
+}
+
+.about-card {
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 35px;
+  backdrop-filter: blur(15px);
+  color: #c9bfd7;
+  text-align: center;
+  max-width: 850px;
+  margin: auto;
+}
+
+.about-card strong {
+  color: #d8b4fe;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+  gap: 17px;
+}
+
+.skill {
+  padding: 25px;
+  text-align: center;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--glass);
+  transition: .3s;
+}
+
+.skill:hover {
+  transform: translateY(-7px);
+  border-color: #c084fc88;
+  box-shadow: 0 10px 30px #9333ea22;
+}
+
+.skill-icon {
+  font-size: 35px;
+  margin-bottom: 10px;
+}
+
+.skill h3 {
+  font-size: 17px;
+}
+
+.skill p {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+  gap: 20px;
+}
+
+.project-card {
+  padding: 27px;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: var(--glass);
+  transition: .3s;
+}
+
+.project-card:hover {
+  transform: translateY(-8px);
+  border-color: #c084fc88;
+  box-shadow: 0 12px 35px #9333ea22;
+}
+
+.project-icon {
+  font-size: 42px;
+  margin-bottom: 15px;
+}
+
+.project-card h3 {
+  font-size: 19px;
+  margin-bottom: 9px;
+}
+
+.project-card p {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+
+.project-link {
+  display: inline-block;
+  color: #d8b4fe;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.project-link:hover {
+  color: #f0abfc;
+}
+
+.journey {
+  max-width: 700px;
+  margin: auto;
+  padding: 30px;
+  border-right: 2px solid #a855f7;
+}
+
+.journey-item {
+  position: relative;
+  padding: 0 25px 30px 0;
+}
+
+.journey-item::before {
+  content: "";
+  position: absolute;
+  right: -37px;
+  top: 10px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #c084fc;
+  box-shadow: 0 0 15px #a855f7;
+}
+
+.journey-item h3 {
+  font-size: 17px;
+  color: #e9d5ff;
+}
+
+.journey-item p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.contact-card {
+  max-width: 700px;
+  margin: auto;
+  padding: 40px;
+  text-align: center;
+  border: 1px solid var(--border);
+  border-radius: 25px;
+  background: var(--glass);
+}
+
+.contact-card p {
+  color: var(--muted);
+  margin: 12px 0 25px;
+}
+
+footer {
+  padding: 25px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  color: #887b9e;
+  font-size: 12px;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: .8s;
+}
+
+.reveal.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media(max-width:700px) {
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 60px;
+    right: 0;
+    width: 100%;
+    padding: 20px;
+    flex-direction: column;
+    background: #110b20;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .menu-btn {
+    display: block;
+  }
+
+  .hero p {
+    font-size: 14px;
+  }
+
+  .about-card,.contact-card {
+    padding: 25px 18px;
+  }
+}
+</style>
 </head>
 
 <body>
-  <canvas id="stars" aria-hidden="true"></canvas>
 
-  <div class="ambient one"></div>
-  <div class="ambient two"></div>
-  <div class="ambient three"></div>
+<canvas id="stars"></canvas>
+<div class="background-glow glow-one"></div>
+<div class="background-glow glow-two"></div>
 
-  <div class="site">
+<nav>
+  <a href="#home" class="logo">EIهان ✦</a>
 
-    <!-- NAVIGATION -->
-    <header>
-      <nav class="container">
-        <a href="#home" class="logo">IHAN<span class="gradient">.</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home">خانه</a></li>
+    <li><a href="#about">درباره من</a></li>
+    <li><a href="#skills">مهارت‌ها</a></li>
+    <li><a href="#projects">پروژه‌ها</a></li>
+    <li><a href="#contact">ارتباط</a></li>
+  </ul>
 
-        <button class="menu-toggle" id="menuToggle"
-          aria-label="باز کردن منو" aria-expanded="false"
-          aria-controls="navLinks">☰</button>
+  <button class="menu-btn" onclick="toggleMenu()" aria-label="باز کردن منو">☰</button>
+</nav>
 
-        <ul class="nav-links" id="navLinks">
-          <li><a href="#home">خانه</a></li>
-          <li><a href="#about">درباره من</a></li>
-          <li><a href="#skills">مهارت‌ها</a></li>
-          <li><a href="#projects">پروژه‌ها</a></li>
-          <li><a href="#journey">مسیر من</a></li>
-          <li><a href="#contact" class="nav-contact">ارتباط با من</a></li>
-        </ul>
-      </nav>
-    </header>
+<header class="hero" id="home">
+  <div class="container">
+    <div class="avatar">👨🏻‍💻</div>
 
-    <main>
-      <div class="container">
+    <span class="tag">✦ خوش آمدید به دنیای من ✦</span>
 
-        <!-- HERO -->
-        <section class="hero" id="home">
-          <div class="hero-content">
-            <div class="hero-badge">
-              <span class="status-dot"></span>
-              در حال یادگیری و ساختن آینده
-            </div>
+    <h1>
+      سلام، من <span class="gradient">ایهان</span> هستم
+    </h1>
 
-            <h1>
-              سلام، من<br>
-              <span class="gradient">ایهان</span> هستم.
-            </h1>
+    <h2 class="gradient">توسعه‌دهنده وب</h2>
 
-            <div class="hero-role">توسعه‌دهنده وب | Web Developer</div>
+    <p>
+      من عاشق دنیای تکنولوژی، طراحی وب و برنامه‌نویسی هستم.
+      هر روز در حال یادگیری چیزهای جدیدم تا ایده‌هایم را به واقعیت تبدیل کنم
+      و آینده‌ای روشن برای خودم بسازم.
+    </p>
 
-            <p class="hero-text">
-              به دنیای خلاقانه طراحی سایت و برنامه‌نویسی خوش اومدی!
-              من ایهان هستم و با علاقه، پشتکار و یادگیری مداوم
-              در مسیر تبدیل شدن به یک توسعه‌دهنده حرفه‌ای قدم برمی‌دارم.
-            </p>
-
-            <div class="buttons">
-              <a href="#projects" class="btn btn-primary">
-                ✦ دیدن پروژه‌ها
-              </a>
-              <a href="#about" class="btn btn-secondary">
-                بیشتر درباره من
-              </a>
-            </div>
-
-            <div class="hero-stats">
-              <div class="stat">
-                <strong>∞</strong>
-                <span>علاقه به یادگیری</span>
-              </div>
-              <div class="stat">
-                <strong>24/7</strong>
-                <span>انگیزه پیشرفت</span>
-              </div>
-              <div class="stat">
-                <strong>01</strong>
-                <span>شروع یک مسیر بزرگ</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="hero-visual">
-            <div class="orbit">
-              <div class="avatar">
-                <span>👨🏻‍💻</span>
-              </div>
-              <div class="floating-code">
-                &lt;developer&gt;<br>
-                &nbsp; Create the future<br>
-                &lt;/developer&gt;
-              </div>
-              <div class="floating-star">✦</div>
-            </div>
-          </div>
-        </section>
-
-        <!-- ABOUT -->
-        <section id="about">
-          <div class="section-heading reveal">
-            <span class="eyebrow">ABOUT ME</span>
-            <h2 class="section-title">
-              درباره <span class="gradient">من</span>
-            </h2>
-            <p class="section-description">
-              آشنایی کوتاه با کسی که عاشق ساختن چیزهای جدیده
-            </p>
-          </div>
-
-          <div class="about-grid">
-            <div class="about-main glass reveal">
-              <h3>من ایهان هستم؛ یک <span class="gradient">یادگیرنده خلاق</span></h3>
-              <p>
-                من علاقه‌مند به یادگیری طراحی سایت و برنامه‌نویسی هستم.
-                هدفم اینه که در این حوزه موفق بشم، مهارت‌های ارزشمند
-                کسب کنم و آینده‌ای بهتر برای خودم بسازم.
-              </p>
-              <p>
-                به نظرم موفقیت نتیجه قدم‌های کوچیک، تلاش مستمر
-                و هیچ‌وقت تسلیم نشدنه. برای همین هر روز سعی می‌کنم
-                چیز تازه‌ای یاد بگیرم و بهتر از دیروز باشم.
-              </p>
-              <p>
-                این وب‌سایت هم بخشی از مسیر رشد و پیشرفت منه.
-              </p>
-            </div>
-
-            <div class="about-side">
-              <div class="info-box glass reveal">
-                <div class="info-icon">💻</div>
-                <div>
-                  <h4>حوزه فعالیت</h4>
-                  <p>طراحی سایت و توسعه وب</p>
-                </div>
-              </div>
-
-              <div class="info-box glass reveal">
-                <div class="info-icon">🎯</div>
-                <div>
-                  <h4>هدف من</h4>
-                  <p>تبدیل شدن به یک توسعه‌دهنده حرفه‌ای</p>
-                </div>
-              </div>
-
-              <div class="info-box glass reveal">
-                <div class="info-icon">🚀</div>
-                <div>
-                  <h4>طرز فکر</h4>
-                  <p>یادگیری، خلاقیت و پیشرفت مداوم</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- SKILLS -->
-        <section id="skills">
-          <div class="section-heading reveal">
-            <span class="eyebrow">MY SKILLS</span>
-            <h2 class="section-title">
-              مهارت‌های <span class="gradient">من</span>
-            </h2>
-            <p class="section-description">
-              ابزارهایی که با آن‌ها مسیر توسعه وب را دنبال می‌کنم
-            </p>
-          </div>
-
-          <div class="skills-grid">
-            <article class="skill-card glass reveal">
-              <div class="skill-icon">🌐</div>
-              <h3>HTML</h3>
-              <p>ساختاردهی صفحات وب و ایجاد محتوای استاندارد.</p>
-              <span class="skill-status">در مسیر یادگیری</span>
-            </article>
-
-            <article class="skill-card glass reveal">
-              <div class="skill-icon">🎨</div>
-              <h3>CSS</h3>
-              <p>طراحی ظاهر سایت، رنگ‌بندی، انیمیشن و واکنش‌گرایی.</p>
-              <span class="skill-status">در مسیر یادگیری</span>
-            </article>
-
-            <article class="skill-card glass reveal">
-              <div class="skill-icon">⚡</div>
-              <h3>JavaScript</h3>
-              <p>برنامه‌نویسی و ساخت تجربه‌های تعاملی در وب.</p>
-              <span class="skill-status">در حال یادگیری</span>
-            </article>
-
-            <article class="skill-card glass reveal">
-              <div class="skill-icon">🐙</div>
-              <h3>GitHub</h3>
-              <p>مدیریت پروژه‌ها، ذخیره کد و انتشار وب‌سایت.</p>
-              <span class="skill-status">در حال تجربه</span>
-            </article>
-
-            <article class="skill-card glass reveal">
-              <div class="skill-icon">✨</div>
-              <h3>Web Design</h3>
-              <p>ایده‌پردازی، زیبایی بصری و تجربه کاربری.</p>
-              <span class="skill-status">در مسیر یادگیری</span>
-            </article>
-
-            <article class="skill-card glass reveal">
-              <div class="skill-icon">🧠</div>
-              <h3>Problem Solving</h3>
-              <p>حل مسئله، خلاقیت و پیدا کردن راه‌حل‌های بهتر.</p>
-              <span class="skill-status">در حال پیشرفت</span>
-            </article>
-          </div>
-        </section>
-
-        <!-- PROJECTS -->
-        <section id="projects">
-          <div class="section-heading reveal">
-            <span class="eyebrow">MY PROJECTS</span>
-            <h2 class="section-title">
-              پروژه‌های <span class="gradient">من</span>
-            </h2>
-            <p class="section-description">
-              نمونه‌هایی از تجربه‌ها و فعالیت‌های من
-            </p>
-          </div>
-
-          <div class="projects-grid">
-            <article class="project-card glass reveal">
-              <div class="project-preview">🌌</div>
-              <div class="project-info">
-                <span class="project-number">PROJECT 01</span>
-                <h3>Portfolio شخصی</h3>
-                <p>
-                  وب‌سایت شخصی من برای معرفی خودم، مهارت‌ها،
-                  اهداف و مسیر پیشرفتم در دنیای برنامه‌نویسی.
-                </p>
-                <div class="project-tags">
-                  <span>HTML</span>
-                  <span>CSS</span>
-                  <span>JavaScript</span>
-                </div>
-              </div>
-            </article>
-
-            <article class="project-card glass reveal">
-              <div class="project-preview">🚀</div>
-              <div class="project-info">
-                <span class="project-number">PROJECT 02</span>
-                <h3>پروژه‌های آینده</h3>
-                <p>
-                  ایده‌های جدیدی که در مسیر یادگیری برنامه‌نویسی
-                  به پروژه‌های واقعی و کاربردی تبدیل خواهند شد.
-                </p>
-                <div class="project-tags">
-                  <span>Creative Ideas</span>
-                  <span>Learning</span>
-                  <span>Development</span>
-                </div>
-              </div>
-            </article>
-          </div>
-        </section>
-
-        <!-- JOURNEY -->
-        <section id="journey">
-          <div class="section-heading reveal">
-            <span class="eyebrow">MY JOURNEY</span>
-            <h2 class="section-title">
-              مسیر <span class="gradient">پیشرفت من</span>
-            </h2>
-            <p class="section-description">
-              هر موفقیت بزرگ با یک شروع کوچک شکل می‌گیرد
-            </p>
-          </div>
-
-          <div class="journey">
-            <div class="journey-item glass reveal">
-              <div class="journey-icon">🌱</div>
-              <div>
-                <h3>شروع مسیر برنامه‌نویسی</h3>
-                <p>آشنایی با دنیای وب و علاقه‌مند شدن به طراحی سایت.</p>
-              </div>
-            </div>
-
-            <div class="journey-item glass reveal">
-              <div class="journey-icon">💻</div>
-              <div>
-                <h3>ساخت اولین وب‌سایت</h3>
-                <p>تمرین HTML و CSS و انتشار اولین سایت شخصی با GitHub Pages.</p>
-              </div>
-            </div>
-
-            <div class="journey-item glass reveal">
-              <div class="journey-icon">⚡</div>
-              <div>
-                <h3>یادگیری مهارت‌های جدید</h3>
-                <p>ادامه مسیر با JavaScript و تجربه پروژه‌های تازه.</p>
-              </div>
-            </div>
-
-            <div class="journey-item glass reveal">
-              <div class="journey-icon">🚀</div>
-              <div>
-                <h3>ساخت آینده‌ای حرفه‌ای</h3>
-                <p>تبدیل دانش و تمرین به مهارت‌های واقعی و پروژه‌های کاربردی.</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- CONTACT -->
-        <section id="contact">
-          <div class="contact-card glass reveal">
-            <span class="eyebrow">GET IN TOUCH</span>
-            <h2>
-              بیایید چیزی <span class="gradient">عالی بسازیم!</span>
-            </h2>
-            <p>
-              برای گفتگو، همکاری یا آشنایی بیشتر می‌تونید با من ارتباط بگیرید.
-            </p>
-
-            <a href="mailto:your-email@example.com"
-               class="btn btn-primary">
-              ✉️ ارسال ایمیل
-            </a>
-
-            <div class="social-links">
-              <a href="https://github.com/" target="_blank"
-                 rel="noopener noreferrer">GitHub</a>
-              <a href="#home">صفحه اصلی</a>
-            </div>
-          </div>
-        </section>
-
-      </div>
-    </main>
-
-    <footer>
-      <div class="footer-logo">IHAN.</div>
-      <p>ساخته شده با علاقه و خلاقیت توسط ایهان 💜</p>
-      <p>© <span id="year"></span> تمام حقوق محفوظ است.</p>
-    </footer>
+    <div class="buttons">
+      <a href="#projects" class="btn btn-primary">مشاهده پروژه‌ها</a>
+      <a href="#about" class="btn btn-outline">بیشتر درباره من</a>
+    </div>
   </div>
+</header>
 
-  <script>
-    /* Current year */
-    document.getElementById("year").textContent =
-      new Date().getFullYear();
+<section id="about">
+  <div class="container reveal">
+    <h2 class="section-title">درباره <span class="gradient">من</span></h2>
+    <p class="section-desc">کمی بیشتر با من آشنا شوید</p>
 
-    /* Mobile menu */
-    const menuToggle = document.getElementById("menuToggle");
-    const navLinks = document.getElementById("navLinks");
+    <div class="about-card">
+      <p>
+        من <strong>ایهان</strong> هستم؛ علاقه‌مند به طراحی سایت،
+        برنامه‌نویسی و ساخت تجربه‌های دیجیتال زیبا.
+        <br><br>
+        مسیر من تازه شروع شده و باور دارم با تلاش،
+        تمرین و یادگیری مداوم می‌توانم به یک توسعه‌دهنده وب حرفه‌ای تبدیل شوم.
+        <br><br>
+        هدف من ساخت پروژه‌هایی خلاقانه، کاربردی و متفاوت است. ✨
+      </p>
+    </div>
+  </div>
+</section>
 
-    menuToggle.addEventListener("click", () => {
-      const isOpen = navLinks.classList.toggle("open");
-      menuToggle.setAttribute("aria-expanded", String(isOpen));
-      menuToggle.textContent = isOpen ? "✕" : "☰";
-    });
+<section id="skills">
+  <div class="container reveal">
+    <h2 class="section-title">مهارت‌های <span class="gradient">من</span></h2>
+    <p class="section-desc">ابزارهایی که یاد می‌گیرم و با آن‌ها کار می‌کنم</p>
 
-    navLinks.querySelectorAll("a").forEach(link => {
-      link.addEventListener("click", () => {
-        navLinks.classList.remove("open");
-        menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.textContent = "☰";
-      });
-    });
+    <div class="skills-grid">
+      <div class="skill">
+        <div class="skill-icon">🌐</div>
+        <h3>HTML</h3>
+        <p>ساختار صفحات وب</p>
+      </div>
 
-    /* Reveal on scroll */
-    const revealObserver = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
+      <div class="skill">
+        <div class="skill-icon">🎨</div>
+        <h3>CSS</h3>
+        <p>طراحی و زیباسازی سایت</p>
+      </div>
 
-    document.querySelectorAll(".reveal").forEach(element => {
-      revealObserver.observe(element);
-    });
+      <div class="skill">
+        <div class="skill-icon">⚡</div>
+        <h3>JavaScript</h3>
+        <p>تعامل و برنامه‌نویسی وب</p>
+      </div>
 
-    /* Animated star field */
-    const canvas = document.getElementById("stars");
-    const ctx = canvas.getContext("2d");
+      <div class="skill">
+        <div class="skill-icon">🐙</div>
+        <h3>GitHub</h3>
+        <p>مدیریت و انتشار پروژه‌ها</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-    let stars = [];
-    let width = 0;
-    let height = 0;
-    let animationId;
+<section id="projects">
+  <div class="container reveal">
+    <h2 class="section-title">پروژه‌های <span class="gradient">من</span></h2>
+    <p class="section-desc">چند نمونه از کارها و تجربه‌های من</p>
 
-    const reduceMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
+    <div class="projects-grid">
 
-    function resizeCanvas() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      <div class="project-card">
+        <div class="project-icon">🧮</div>
+        <h3>ماشین حساب ایهان</h3>
+        <p>
+          یک ماشین‌حساب کاربردی با طراحی شیشه‌ای،
+          تم بنفش و قابلیت انجام محاسبات ریاضی.
+        </p>
+        <a class="project-link" href="calculator.html" target="_blank">
+          مشاهده ماشین حساب ←
+        </a>
+      </div>
 
-      width = window.innerWidth;
-      height = window.innerHeight;
+      <div class="project-card">
+        <div class="project-icon">🌌</div>
+        <h3>وب‌سایت شخصی</h3>
+        <p>
+          همین وب‌سایت شخصی من با طراحی کهکشانی،
+          انیمیشن‌های زیبا و ظاهر واکنش‌گرا.
+        </p>
+        <a class="project-link" href="#home">مشاهده صفحه اصلی ←</a>
+      </div>
 
-      canvas.width = width * dpr;
-      canvas.height = height * dpr;
+      <div class="project-card">
+        <div class="project-icon">🚀</div>
+        <h3>پروژه‌های آینده</h3>
+        <p>
+          ایده‌های جدید و پروژه‌های جذابی که
+          در مسیر یادگیری برنامه‌نویسی خواهم ساخت.
+        </p>
+        <a class="project-link" href="#contact">در ارتباط باشیم ←</a>
+      </div>
 
-      canvas.style.width = width + "px";
-      canvas.style.height = height + "px";
+    </div>
+  </div>
+</section>
 
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+<section id="journey">
+  <div class="container reveal">
+    <h2 class="section-title">مسیر <span class="gradient">من</span></h2>
+    <p class="section-desc">هر قدم، یک تجربه جدید</p>
 
-      const count = Math.min(
-        140,
-        Math.floor(width * height / 8500)
-      );
+    <div class="journey">
+      <div class="journey-item">
+        <h3>✦ شروع یادگیری طراحی وب</h3>
+        <p>آشنایی با HTML و ساخت اولین صفحات وب.</p>
+      </div>
 
-      stars = Array.from({ length: count }, () => ({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        radius: Math.random() * 1.5 + .3,
-        alpha: Math.random() * .7 + .2,
-        speed: Math.random() * .009 + .002,
-        phase: Math.random() * Math.PI * 2
-      }));
+      <div class="journey-item">
+        <h3>✦ ورود به دنیای CSS</h3>
+        <p>یادگیری طراحی، رنگ‌ها، انیمیشن‌ها و ظاهر سایت.</p>
+      </div>
+
+      <div class="journey-item">
+        <h3>✦ ساخت اولین پروژه‌ها</h3>
+        <p>ساخت وب‌سایت شخصی و ماشین‌حساب اختصاصی.</p>
+      </div>
+
+      <div class="journey-item">
+        <h3>✦ قدم‌های بعدی</h3>
+        <p>یادگیری عمیق‌تر JavaScript و ساخت پروژه‌های حرفه‌ای‌تر.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container reveal">
+    <h2 class="section-title">ارتباط با <span class="gradient">من</span></h2>
+    <p class="section-desc">خوشحال می‌شوم با من در ارتباط باشید</p>
+
+    <div class="contact-card">
+      <div style="font-size:45px">💌</div>
+      <h2>بیایید با هم در ارتباط باشیم!</h2>
+      <p>
+        برای همکاری، گفتگو یا آشنایی بیشتر می‌توانید
+        از طریق ایمیل با من تماس بگیرید.
+      </p>
+
+      <!-- آدرس ایمیل خودت را جایگزین کن -->
+      <a class="btn btn-primary"
+         href="mailto:your-email@example.com">
+        ارسال ایمیل به من
+      </a>
+
+      <div style="margin-top:20px">
+        <!-- آدرس پروفایل GitHub خودت را جایگزین کن -->
+        <a class="project-link"
+           href="https://github.com/"
+           target="_blank">
+          🐙 پروفایل GitHub من
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>ساخته شده با 💜 توسط ایهان</p>
+  <p>© <span id="year"></span> تمام حقوق محفوظ است.</p>
+</footer>
+
+<script>
+function toggleMenu() {
+  document.getElementById("navLinks").classList.toggle("active");
+}
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", () => {
+    document.getElementById("navLinks").classList.remove("active");
+  });
+});
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("show");
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll(".reveal").forEach(el => {
+  observer.observe(el);
+});
+
+// Animated galaxy stars
+const canvas = document.getElementById("stars");
+const ctx = canvas.getContext("2d");
+
+let stars = [];
+
+function resizeCanvas() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+  canvas.width = window.innerWidth * dpr;
+  canvas.height = window.innerHeight * dpr;
+  canvas.style.width = window.innerWidth + "px";
+  canvas.style.height = window.innerHeight + "px";
+
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  stars = Array.from({
+    length: Math.min(
+      130,
+      Math.floor(window.innerWidth / 8)
+    )
+  }, () => ({
+    x: Math.random() * window.innerWidth,
+    y: Math.random() * window.innerHeight,
+    size: Math.random() * 1.7 + .3,
+    speed: Math.random() * .25 + .05,
+    alpha: Math.random()
+  }));
+}
+
+function animateStars() {
+  ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+  stars.forEach(star => {
+    star.y += star.speed;
+
+    if (star.y > window.innerHeight) {
+      star.y = 0;
+      star.x = Math.random() * window.innerWidth;
     }
 
-    function drawStars(time = 0) {
-      ctx.clearRect(0, 0, width, height);
+    star.alpha += (Math.random() - .5) * .04;
+    star.alpha = Math.max(.2, Math.min(1, star.alpha));
 
-      stars.forEach(star => {
-        const opacity = reduceMotion
-          ? star.alpha
-          : star.alpha * (
-              .65 + .35 * Math.sin(time * star.speed + star.phase)
-            );
+    ctx.beginPath();
+    ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(216,180,254,${star.alpha})`;
+    ctx.fill();
+  });
 
-        ctx.beginPath();
-        ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(224, 211, 255, ${opacity})`;
-        ctx.shadowBlur = 9;
-        ctx.shadowColor = "#a78bfa";
-        ctx.fill();
-      });
+  requestAnimationFrame(animateStars);
+}
 
-      ctx.shadowBlur = 0;
+window.addEventListener("resize", resizeCanvas);
 
-      if (!reduceMotion) {
-        animationId = requestAnimationFrame(drawStars);
-      }
-    }
+resizeCanvas();
+animateStars();
+</script>
 
-    resizeCanvas();
-    drawStars();
-
-    let resizeTimer;
-
-    window.addEventListener("resize", () => {
-      clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(() => {
-        cancelAnimationFrame(animationId);
-        resizeCanvas();
-        drawStars();
-      }, 150);
-    });
-  </script>
 </body>
 </html>
