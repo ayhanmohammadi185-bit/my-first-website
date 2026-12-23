@@ -8,6 +8,180 @@
   <meta name="description" content="وب‌سایت شخصی ایهان، توسعه‌دهنده وب و علاقه‌مند به طراحی و برنامه‌نویسی.">
   <title>ایهان | توسعه‌دهنده وب</title>
 
+/* ===== STARLIGHT BACKGROUND ===== */
+
+body {
+  background:
+    radial-gradient(ellipse at 50% 0%, #21133e 0%, transparent 55%),
+    linear-gradient(180deg, #090714, #0d0920 55%, #090714);
+  background-attachment: fixed;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .8;
+  background-image:
+    radial-gradient(2px 2px at 10% 20%, #fff, transparent),
+    radial-gradient(2px 2px at 25% 80%, #c4b5fd, transparent),
+    radial-gradient(1px 1px at 40% 40%, #fff, transparent),
+    radial-gradient(2px 2px at 60% 15%, #e9d5ff, transparent),
+    radial-gradient(1px 1px at 75% 65%, #fff, transparent),
+    radial-gradient(2px 2px at 90% 30%, #c4b5fd, transparent),
+    radial-gradient(1px 1px at 15% 55%, #fff, transparent),
+    radial-gradient(2px 2px at 85% 90%, #fff, transparent),
+    radial-gradient(1px 1px at 50% 90%, #e9d5ff, transparent);
+  background-size: 350px 350px;
+  animation: starDrift 35s linear infinite,
+             starTwinkle 4s ease-in-out infinite alternate;
+}
+
+body > * {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes starDrift {
+  from { background-position: 0 0; }
+  to { background-position: 350px 350px; }
+}
+
+@keyframes starTwinkle {
+  from { opacity: .35; }
+  to { opacity: .95; }
+}
+
+/* ===== GLASS HEADER ===== */
+
+header {
+  background: rgba(15, 10, 32, .55);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border-bottom: 1px solid rgba(196, 181, 253, .16);
+  box-shadow: 0 8px 35px rgba(0, 0, 0, .15);
+}
+
+/* ===== GLASS CARDS ===== */
+
+.about-card,
+.skill,
+.project,
+.contact-card {
+  background: linear-gradient(
+    135deg,
+    rgba(255,255,255,.09),
+    rgba(167,139,250,.035)
+  );
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(255,255,255,.13);
+  box-shadow:
+    0 15px 45px rgba(0,0,0,.2),
+    inset 0 1px 0 rgba(255,255,255,.08);
+  border-radius: 22px;
+}
+
+/* ===== PREMIUM HOVER ===== */
+
+.skill,
+.project {
+  transition: transform .4s ease,
+              border-color .4s ease,
+              box-shadow .4s ease;
+}
+
+.skill:hover,
+.project:hover {
+  transform: translateY(-9px) scale(1.015);
+  border-color: rgba(192,132,252,.65);
+  box-shadow:
+    0 20px 50px rgba(139,92,246,.16),
+    0 0 25px rgba(167,139,250,.08);
+}
+
+.project-art {
+  background:
+    radial-gradient(circle at center, #503080, transparent 75%),
+    linear-gradient(135deg, #211438, #100c20);
+  border-bottom: 1px solid rgba(255,255,255,.1);
+}
+
+/* ===== GLASS AVATAR ===== */
+
+.avatar {
+  background:
+    radial-gradient(circle at 50% 40%,
+      rgba(139,92,246,.4),
+      rgba(23,16,39,.7) 70%);
+  backdrop-filter: blur(20px);
+  box-shadow:
+    0 0 80px rgba(139,92,246,.25),
+    inset 0 0 40px rgba(255,255,255,.08);
+}
+
+/* ===== BUTTON EFFECTS ===== */
+
+.btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary {
+  box-shadow:
+    0 8px 30px rgba(139,92,246,.3),
+    0 0 15px rgba(192,132,252,.12);
+}
+
+.btn-primary:hover {
+  box-shadow:
+    0 10px 40px rgba(139,92,246,.5);
+}
+
+/* ===== SECTION DETAILS ===== */
+
+.section-title {
+  text-shadow: 0 0 25px rgba(167,139,250,.12);
+}
+
+.gradient {
+  filter: drop-shadow(0 0 15px rgba(192,132,252,.2));
+}
+
+footer {
+  background: rgba(10,7,24,.5);
+  backdrop-filter: blur(15px);
+  border-top: 1px solid rgba(255,255,255,.1);
+}
+
+::selection {
+  background: #8b5cf6;
+  color: white;
+}
+
+/* ===== MOBILE POLISH ===== */
+
+@media(max-width: 760px) {
+  body::before {
+    background-size: 250px 250px;
+  }
+
+  .skill:hover,
+  .project:hover {
+    transform: translateY(-4px);
+  }
+
+  .about-card,
+  .skill,
+  .project,
+  .contact-card {
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+}
+
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap');
 
