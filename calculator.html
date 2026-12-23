@@ -1,0 +1,287 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ماشین حساب ایهان</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  font-family: Vazirmatn, sans-serif;
+  color: white;
+  background:
+    radial-gradient(ellipse at 20% 20%, #56208a 0%, transparent 40%),
+    radial-gradient(ellipse at 80% 80%, #30105e 0%, transparent 40%),
+    #080612;
+}
+
+.calculator {
+  width: 100%;
+  max-width: 370px;
+  padding: 25px;
+  border: 1px solid #a855f755;
+  border-radius: 28px;
+  background: #ffffff0c;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 0 60px #8b5cf633;
+}
+
+h1 {
+  text-align: center;
+  font-size: 23px;
+  margin-bottom: 5px;
+  background: linear-gradient(90deg, #d8b4fe, #f0abfc);
+  color: transparent;
+  background-clip: text;
+}
+
+.subtitle {
+  text-align: center;
+  color: #aaa0bd;
+  font-size: 12px;
+  margin-bottom: 22px;
+}
+
+.display {
+  min-height: 100px;
+  padding: 20px 15px;
+  margin-bottom: 18px;
+  border-radius: 18px;
+  background: #080612aa;
+  border: 1px solid #a855f733;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.previous {
+  color: #a99bbd;
+  font-size: 14px;
+  min-height: 22px;
+  direction: ltr;
+}
+
+.current {
+  font-size: 34px;
+  font-weight: 700;
+  direction: ltr;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.keys {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 11px;
+}
+
+button {
+  border: 1px solid #ffffff12;
+  border-radius: 15px;
+  height: 62px;
+  font-family: inherit;
+  font-size: 20px;
+  font-weight: 700;
+  color: white;
+  background: #ffffff0c;
+  cursor: pointer;
+  transition: .2s;
+}
+
+button:hover {
+  background: #a855f744;
+  transform: translateY(-2px);
+  box-shadow: 0 0 18px #a855f755;
+}
+
+button:active {
+  transform: scale(.95);
+}
+
+.operator {
+  color: #e9b5ff;
+  background: #8b5cf626;
+}
+
+.clear {
+  color: #ff9db7;
+  background: #ff4d7920;
+}
+
+.equal {
+  background: linear-gradient(135deg, #9333ea, #c026d3);
+  box-shadow: 0 0 20px #9333ea55;
+}
+
+.zero {
+  grid-column: span 2;
+}
+
+footer {
+  text-align: center;
+  color: #887b9e;
+  font-size: 11px;
+  margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+<div class="calculator">
+  <h1>✦ ماشین حساب ایهان ✦</h1>
+  <p class="subtitle">محاسبات با طعم تکنولوژی</p>
+
+  <div class="display">
+    <div class="previous" id="previous"></div>
+    <div class="current" id="current">0</div>
+  </div>
+
+  <div class="keys">
+    <button class="clear" onclick="clearAll()">AC</button>
+    <button class="operator" onclick="deleteLast()">⌫</button>
+    <button class="operator" onclick="chooseOperator('%')">%</button>
+    <button class="operator" onclick="chooseOperator('÷')">÷</button>
+
+    <button onclick="appendNumber('7')">7</button>
+    <button onclick="appendNumber('8')">8</button>
+    <button onclick="appendNumber('9')">9</button>
+    <button class="operator" onclick="chooseOperator('×')">×</button>
+
+    <button onclick="appendNumber('4')">4</button>
+    <button onclick="appendNumber('5')">5</button>
+    <button onclick="appendNumber('6')">6</button>
+    <button class="operator" onclick="chooseOperator('-')">−</button>
+
+    <button onclick="appendNumber('1')">1</button>
+    <button onclick="appendNumber('2')">2</button>
+    <button onclick="appendNumber('3')">3</button>
+    <button class="operator" onclick="chooseOperator('+')">+</button>
+
+    <button onclick="appendNumber('0')" class="zero">0</button>
+    <button onclick="appendNumber('.')">.</button>
+    <button class="equal" onclick="calculate()">=</button>
+  </div>
+
+  <footer>Designed with ♥ by Eihan</footer>
+</div>
+
+<script>
+const currentDisplay = document.getElementById("current");
+const previousDisplay = document.getElementById("previous");
+
+let current = "0";
+let previous = null;
+let operator = null;
+let shouldReset = false;
+
+function updateDisplay() {
+  currentDisplay.textContent = current;
+}
+
+function appendNumber(number) {
+  if (current === "خطا") clearAll();
+
+  if (shouldReset) {
+    current = "0";
+    shouldReset = false;
+  }
+
+  if (number === "." && current.includes(".")) return;
+
+  if (current === "0" && number !== ".") {
+    current = number;
+  } else {
+    if (current.length >= 15) return;
+    current += number;
+  }
+
+  updateDisplay();
+}
+
+function clearAll() {
+  current = "0";
+  previous = null;
+  operator = null;
+  shouldReset = false;
+  previousDisplay.textContent = "";
+  updateDisplay();
+}
+
+function deleteLast() {
+  if (shouldReset || current === "خطا") {
+    current = "0";
+    shouldReset = false;
+  } else {
+    current = current.length > 1 ? current.slice(0, -1) : "0";
+  }
+  updateDisplay();
+}
+
+function chooseOperator(op) {
+  if (current === "خطا") return;
+
+  if (op === "%") {
+    current = String(Number(current) / 100);
+    updateDisplay();
+    return;
+  }
+
+  if (operator && !shouldReset) calculate();
+
+  previous = Number(current);
+  operator = op;
+  previousDisplay.textContent = current + " " + op;
+  shouldReset = true;
+}
+
+function calculate() {
+  if (operator === null || previous === null) return;
+
+  const a = previous;
+  const b = Number(current);
+  let result;
+
+  switch (operator) {
+    case "+": result = a + b; break;
+    case "-": result = a - b; break;
+    case "×": result = a * b; break;
+    case "÷":
+      if (b === 0) {
+        current = "خطا";
+        previousDisplay.textContent = "تقسیم بر صفر ممکن نیست";
+        operator = null;
+        previous = null;
+        shouldReset = true;
+        updateDisplay();
+        return;
+      }
+      result = a / b;
+      break;
+    default: return;
+  }
+
+  current = String(Number(result.toPrecision(12)));
+  previous = null;
+  operator = null;
+  shouldReset = true;
+  previousDisplay.textContent = "= " + current;
+  updateDisplay();
+}
+</script>
+</body>
+</html>
